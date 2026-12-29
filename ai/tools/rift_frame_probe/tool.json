@@ -1,0 +1,19 @@
+{
+  "slug": "rift_frame_probe",
+  "title": "Check that Rift's windows are really where Rift says",
+  "purpose": "Compares rift-cli query workspaces with WindowServer's window list and reports windows of active workspaces that are not shown (NOT_SHOWN), windows of inactive workspaces left visible beyond a 3 px sliver (NOT_HIDDEN) and windows WindowServer does not know (MISSING); cycle mode switches through workspaces and checks after each switch, then switches back",
+  "use_when": [
+    "a window stays invisible after switching to its Rift workspace",
+    "a strip of a window from an inactive Rift workspace stays visible",
+    "matching Rift's log timestamps against observed window frames"
+  ],
+  "not_for": [
+    "window managers other than Rift",
+    "checking layout correctness beyond Rift's own reported frames"
+  ],
+  "status": "STATUS_REUSABLE",
+  "language": "python",
+  "run": ["uv", "run", "ai/tools/rift_frame_probe/main.py", "snapshot"],
+  "test": ["uv", "run", "--with", "pytest", "pytest", "ai/tools/rift_frame_probe"],
+  "created": "2026-12-29"
+}
